@@ -11,5 +11,7 @@ public final class TestRunner {
         System.out.println("PASS: Stage 1 - parser and reference fields");
         MachineCodeTest.run();
         System.out.println("PASS: Stage 2 - exact binary and round trips");
+        MemoryTest.run();
+        System.out.println("PASS: Stage 3 - shared memory, copy and XML");
     }
 }
