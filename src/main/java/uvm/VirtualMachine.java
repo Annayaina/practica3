@@ -45,8 +45,7 @@ public final class VirtualMachine {
             case LOAD -> memory.write(c, b);
             case READ -> read(b, c, command.operand(2));
             case WRITE -> write(b, c, command.operand(2));
-            case BSWAP -> throw new IllegalArgumentException(
-                    "BSWAP will be implemented in stage 4");
+            case BSWAP -> swap(b, c);
         }
     }
 
@@ -60,5 +59,10 @@ public final class VirtualMachine {
     private void write(int offset, int source, int pointer) {
         long destination = memory.effectiveAddress(pointer, offset);
         memory.write(destination, memory.read(source));
+    }
+
+    /** Implements M[C] = bswap32(M[B]) using all four bytes. */
+    private void swap(int source, int destination) {
+        memory.write(destination, Integer.reverseBytes(memory.read(source)));
     }
 }

@@ -1,0 +1,9 @@
+; Test all four byte positions and an unsigned result above Integer.MAX_VALUE.
+LOAD 0x01020304, 500
+LOAD 0x000000FF, 501
+LOAD 0x1FFFFFFF, 502
+
+BSWAP 500, 600
+BSWAP 501, 601
+BSWAP 502, 602
+BSWAP 600, 603
