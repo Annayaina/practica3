@@ -1,0 +1,19 @@
+; Stage 5: initialize vector of eight cells, then swap each in place.
+LOAD 0x00000001, 500
+LOAD 0x00000002, 501
+LOAD 0x00000003, 502
+LOAD 0x00000004, 503
+LOAD 0x00000005, 504
+LOAD 0x00000006, 505
+LOAD 0x00000007, 506
+LOAD 0x00000008, 507
+
+; Results overwrite original cells (no second vector).
+BSWAP 500, 500
+BSWAP 501, 501
+BSWAP 502, 502
+BSWAP 503, 503
+BSWAP 504, 504
+BSWAP 505, 505
+BSWAP 506, 506
+BSWAP 507, 507

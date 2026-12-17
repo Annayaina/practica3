@@ -15,5 +15,8 @@ public final class TestRunner {
         System.out.println("PASS: Stage 3 - shared memory, copy and XML");
         SwapTest.run();
         System.out.println("PASS: Stage 4 - 32-bit BSWAP and XML");
+        VectorTest.run();
+        System.out.println("PASS: Stage 5 - three in-place vectors");
+        System.out.println("ALL 5 STAGES PASSED");
     }
 }
