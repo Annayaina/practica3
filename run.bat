@@ -10,7 +10,10 @@ if defined JAVA_HOME (
     )
 )
 if not exist build\classes mkdir build\classes
-(for %%f in (src\main\java\uvm\*.java tests\uvm\*.java) do @echo "%%f") > build\sources.txt
+(
+    for %%f in (src\main\java\uvm\*.java) do @echo "src/main/java/uvm/%%~nxf"
+    for %%f in (tests\uvm\*.java) do @echo "tests/uvm/%%~nxf"
+) > build\sources.txt
 "%JAVAC%" --release 17 -encoding UTF-8 -d build\classes @build\sources.txt
 if errorlevel 1 exit /b 1
 if "%~1"=="test" (
