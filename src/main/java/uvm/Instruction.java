@@ -6,6 +6,7 @@ import java.util.StringJoiner;
 /** Immutable intermediate representation with checked operand fields. */
 public record Instruction(InstructionSpec spec, List<Integer> operands) {
     private static final char FIRST_OPERAND = 'B';
+    private static final int MIN_OPERAND = 0;
 
     /** Checks the count and unsigned bit range of every operand. */
     public Instruction {
@@ -16,7 +17,7 @@ public record Instruction(InstructionSpec spec, List<Integer> operands) {
         for (int index = 0; index < operands.size(); index++) {
             int value = operands.get(index);
             int limit = 1 << spec.width(index);
-            if (value < 0 || value >= limit) {
+            if (value < MIN_OPERAND || value >= limit) {
                 throw new IllegalArgumentException(
                         "Field " + (char) (FIRST_OPERAND + index)
                                 + " must be in range 0.." + (limit - 1));

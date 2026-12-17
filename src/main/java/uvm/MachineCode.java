@@ -7,6 +7,8 @@ import java.util.StringJoiner;
 
 /** Encodes and decodes the little-endian bit fields of variant 27. */
 public final class MachineCode {
+    private static final int EMPTY_INSTRUCTION_LENGTH = 0;
+    private static final long RESERVED_BITS_VALUE = 0L;
     private static final int BYTE_BITS = Byte.SIZE;
     private static final long BYTE_MASK = 0xFFL;
 
@@ -40,7 +42,7 @@ public final class MachineCode {
 
     /** Decodes exactly one command and checks its length and unused bits. */
     public static Instruction decode(byte[] bytes) {
-        if (bytes.length == 0) {
+        if (bytes.length == EMPTY_INSTRUCTION_LENGTH) {
             throw new IllegalArgumentException("Empty instruction");
         }
         InstructionSpec spec = InstructionSpec.fromOpcode(
@@ -57,7 +59,7 @@ public final class MachineCode {
             operands.add((int) ((word >>> shift) & mask));
             shift += width;
         }
-        if ((word >>> shift) != 0) {
+        if ((word >>> shift) != RESERVED_BITS_VALUE) {
             throw new IllegalArgumentException("Nonzero unused bits");
         }
         return new Instruction(spec, operands);

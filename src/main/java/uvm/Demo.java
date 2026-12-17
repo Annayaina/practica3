@@ -5,6 +5,7 @@ import java.nio.file.Path;
 
 /** Reproduces all required assembly and execution demonstrations. */
 public final class Demo {
+    private static final int NO_ARGUMENTS = 0;
     private static final int VECTOR_FIRST = 500;
     private static final int VECTOR_LAST = 507;
     private static final int COPY_FIRST = 600;
@@ -18,7 +19,7 @@ public final class Demo {
     /** Runs the complete demo from the project directory. */
     public static void main(String[] args) {
         try {
-            if (args.length != 0) {
+            if (args.length != NO_ARGUMENTS) {
                 throw new IllegalArgumentException("Usage: Demo");
             }
             run();

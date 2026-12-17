@@ -4,6 +4,8 @@ package uvm;
 public final class Memory {
     public static final int CAPACITY = 1 << InstructionSpec.ADDRESS_BITS;
     public static final int CELL_BITS = Integer.SIZE;
+    private static final int MIN_ADDRESS = 0;
+    private static final int MIN_BYTE = 0;
     private static final int MAX_BYTE = 0xFF;
 
     private final int[] cells = new int[CAPACITY];
@@ -33,7 +35,7 @@ public final class Memory {
     /** Reads one instruction byte, rejecting values outside 0..255. */
     public byte readCodeByte(int address) {
         int value = read(address);
-        if (value < 0 || value > MAX_BYTE) {
+        if (value < MIN_BYTE || value > MAX_BYTE) {
             throw new IllegalArgumentException(
                     "Not an instruction byte at address " + address);
         }
@@ -49,7 +51,7 @@ public final class Memory {
 
     /** Checks that an address belongs to the available memory. */
     public static void checkAddress(long address) {
-        if (address < 0 || address >= CAPACITY) {
+        if (address < MIN_ADDRESS || address >= CAPACITY) {
             throw new IllegalArgumentException(
                     "Memory address out of range: " + address);
         }
